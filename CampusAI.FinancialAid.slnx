@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CampusAI.FinancialAid.Agents/CampusAI.FinancialAid.Agents.csproj" Id="9c74b91d-7fd0-43b8-ae7a-27353cb901ef" />
+    <Project Path="src/CampusAI.FinancialAid.Api/CampusAI.FinancialAid.Api.csproj" />
+    <Project Path="src/CampusAI.FinancialAid.Application/CampusAI.FinancialAid.Application.csproj" />
+    <Project Path="src/CampusAI.FinancialAid.Domain/CampusAI.FinancialAid.Domain.csproj" />
+    <Project Path="src/CampusAI.FinancialAid.Infrastructure/CampusAI.FinancialAid.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CampusAI.FinancialAid.Domain.Tests/CampusAI.FinancialAid.Domain.Tests.csproj" />
+  </Folder>
+</Solution>
