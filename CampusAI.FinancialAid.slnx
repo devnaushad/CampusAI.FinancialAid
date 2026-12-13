@@ -5,6 +5,7 @@
     <Project Path="src/CampusAI.FinancialAid.Application/CampusAI.FinancialAid.Application.csproj" />
     <Project Path="src/CampusAI.FinancialAid.Domain/CampusAI.FinancialAid.Domain.csproj" />
     <Project Path="src/CampusAI.FinancialAid.Infrastructure/CampusAI.FinancialAid.Infrastructure.csproj" />
+    <Project Path="src/CampusAI.LlmProviders/CampusAI.LlmProviders.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="tests/CampusAI.FinancialAid.Domain.Tests/CampusAI.FinancialAid.Domain.Tests.csproj" />

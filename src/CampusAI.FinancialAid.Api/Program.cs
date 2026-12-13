@@ -1,9 +1,7 @@
-using Azure.AI.OpenAI;
-using Azure.Identity;
 using CampusAI.FinancialAid.Agents;
 using CampusAI.FinancialAid.Application;
 using CampusAI.FinancialAid.Infrastructure;
-using Microsoft.Extensions.AI;
+using CampusAI.LlmProviders;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -14,16 +12,9 @@ builder.Services.AddSwaggerGen();
 builder.Services
     .AddApplication()
     .AddAgents()
-    .AddInfrastructure(builder.Configuration);
+    .AddInfrastructure(builder.Configuration)
+    .AddLlmProviders(builder.Configuration);
 
-builder.Services.AddSingleton<IChatClient>(sp =>
-{
-    var endpoint = new Uri(builder.Configuration["Foundry:Endpoint"]!);
-    var deployment = builder.Configuration["Foundry:ChatDeployment"]!;
-    return new AzureOpenAIClient(endpoint, new DefaultAzureCredential())
-        .GetChatClient(deployment)
-        .AsIChatClient();
-});
 var app = builder.Build();
 
 if (app.Environment.IsDevelopment())

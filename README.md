@@ -10,13 +10,14 @@ src/
   CampusAI.FinancialAid.Application/     # Use cases and application contracts; depends on Domain
   CampusAI.FinancialAid.Infrastructure/  # External systems and persistence implementations
   CampusAI.FinancialAid.Agents/          # Financial-aid agent implementation; depends on Application/Domain
+  CampusAI.LlmProviders/                  # Provider clients and IChatClient registration
   CampusAI.FinancialAid.Api/             # HTTP entry point; composition root
 
 tests/
   CampusAI.FinancialAid.Domain.Tests/    # Domain unit tests
 ```
 
-Dependency direction: `Api -> Application/Infrastructure`, `Infrastructure -> Application/Domain`, and `Agents -> Application/Domain`. Domain remains independent of frameworks and infrastructure. Keep business rules in Domain/Application and use Infrastructure only to implement application-owned abstractions.
+Dependency direction: `Api -> Application/Infrastructure/LlmProviders`, `Infrastructure -> Application/Domain`, `Agents -> Application/Domain`, and `LlmProviders -> Microsoft.Extensions.AI`. Domain remains independent of frameworks and infrastructure. Provider-specific SDK dependencies are isolated in `CampusAI.LlmProviders`.
 
 ## Requirements
 
@@ -46,4 +47,13 @@ Content-Type: application/json
 }
 ```
 
-The endpoint delegates to the Application `IChatAgent` abstraction and uses Azure AI Foundry for general financial-aid information. Configure `Foundry:Endpoint` and `Foundry:ChatDeployment`; Azure credentials are provided by `DefaultAzureCredential`. Conversation history is held in process memory for 30 minutes and is lost when the API restarts, so this setup is intended for development or single-instance use. This generic chat does not collect or submit applications and does not access student records. Messages must be 1–4000 characters.
+The endpoint delegates to the Application `IChatAgent` abstraction. The `CampusAI.LlmProviders` library supplies its provider-neutral `IChatClient`; select a provider with `Llm:Provider`:
+
+- `AzureFoundry` (development default): set `Foundry:Endpoint` and `Foundry:ChatDeployment`. Authentication uses `DefaultAzureCredential`.
+- `OpenAI`: set `OpenAI:Model` and provide `OpenAI:ApiKey` through user secrets or the `OpenAI__ApiKey` environment variable.
+- `Ollama`: set `Ollama:Endpoint` (for example `http://localhost:11434`) and `Ollama:Model`.
+- `OpenAICompatible`: set `OpenAICompatible:Endpoint`, `OpenAICompatible:Model`, and `OpenAICompatible:ApiKey` for providers exposing an OpenAI-compatible chat endpoint.
+
+To switch providers, change only `Llm:Provider` and configure that provider's settings. For example, set `Llm__Provider=Ollama` as an environment variable to use Ollama without editing application code. To add another provider, add its SDK adapter in `CampusAI.LlmProviders` and return it as `IChatClient`.
+
+Conversation history is held in process memory for 30 minutes and is lost when the API restarts, so this setup is intended for development or single-instance use. This generic chat does not collect or submit applications and does not access student records. Messages must be 1–4000 characters.

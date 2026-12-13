@@ -33,6 +33,13 @@ public sealed class ChatController(ChatService chatService) : ControllerBase
                 title: "Chat agent is not configured",
                 detail: "Register an IChatAgent implementation to handle chat requests.");
         }
+        catch (System.Net.Http.HttpRequestException ex)
+        {
+            return Problem(
+                statusCode: StatusCodes.Status503ServiceUnavailable,
+                title: "Chat service unavailable",
+                detail: $"Unable to reach the chat service. {ex.Message}");
+        }
     }
 }
 
